@@ -38,7 +38,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="2"
-                    android:text="Janvier 2025"
+                    android:text="Janvier 2026"
                     android:textColor="#ffffff"
                     android:textSize="26sp" />
 

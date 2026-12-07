@@ -49,6 +49,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.ZonedDateTime;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Comparator;
@@ -122,8 +123,8 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
     private Calendar d2021;
     private Calendar d2023;
     XPath xpath = XPathFactory.newInstance().newXPath();
-    static Date sunRise;
-    static Date sunSet;
+    static ZonedDateTime sunRise;
+    static ZonedDateTime sunSet;
 
 //todo: ads
 //    private AdManagerAdView adManagerAdView;
@@ -285,8 +286,8 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
                 // https://www.sunrise-and-sunset.com/fr/moon/allemagne/berlin
 
                 if (Cityfound) {
-                    Date mtS;
-                    Date mtR;
+                    ZonedDateTime mtS;
+                    ZonedDateTime mtR;
                     MoonTimes moonTimes = MoonTimes.compute().at(latitude, longitude).on(year, monthOfYear + 1, dayOfMonth).execute();
                     // todo : remove
                     //MoonTimes moonTimes = MoonTimes.compute().at(latitude, longitude).on(year,monthOfYear+1,dayOfMonth).timezone("Africa/Casablanca").execute();
@@ -295,12 +296,12 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
                     mtS = moonTimes.getSet();
 
                     if (mtR != null) {
-                        textLever.setText(fmt.format(mtR));
+                        textLever.setText(fmt.format(Date.from(mtR.toInstant())));
                     } else {
                         textLever.setText("--:--");
                     }
                     if (mtS != null) {
-                        textCoucher.setText(fmt.format(mtS));
+                        textCoucher.setText(fmt.format(Date.from(mtS.toInstant())));
                     } else {
                         textCoucher.setText("--:--");
                     }
@@ -326,7 +327,7 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
 
                 SharedPreferences sp = getSharedPreferences("myNotes", MODE_PRIVATE);
                 String str1 = sp.getString(dateString, "");
-                if (!str1.equals("")) {
+                if (!str1.isEmpty()) {
                     imageNote.setAlpha(1.0f);
                     imageNote.setColorFilter(Color.YELLOW);
                 } else {
@@ -533,7 +534,7 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
                     textHCD.setText(R.string.h0);
                 }
                 InfosStr = "";
-                if (!mapComment.get(dateString).equals("")) {
+                if (!mapComment.get(dateString).isEmpty()) {
                     InfosStr += mapComment.get(dateString);
                     if (mapEclair.get(dateString).equals("100")) {
                         InfosStr += "\n" + this.getResources().getString(R.string.pleinelune);
@@ -549,7 +550,7 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
                         InfosStr = this.getResources().getString(R.string.nouvellelune);
                     }
                 }
-                if (!InfosStr.equals("")) {
+                if (!InfosStr.isEmpty()) {
                     Toast InfosToast = Toast.makeText(getApplicationContext(), InfosStr, Toast.LENGTH_SHORT);
                     InfosToast.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL, 0, 0);
                     InfosToast.show();
@@ -822,6 +823,7 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
             Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             mlp.topMargin = insets.top;
+            mlp.bottomMargin = insets.bottom;
             v.setLayoutParams(mlp);
             return WindowInsetsCompat.CONSUMED;
         });
@@ -911,7 +913,7 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
         calMax.set(Calendar.DAY_OF_MONTH, 31);
         calMax.set(Calendar.MONTH, 11);
         // todo: update last date tous les ans
-        calMax.set(Calendar.YEAR, 2025);
+        calMax.set(Calendar.YEAR, 2027);
         calMax.set(Calendar.HOUR_OF_DAY, 23);
         calMax.set(Calendar.MINUTE, 59);
 
@@ -1720,23 +1722,23 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
         else
             lg = "fr";
         //Log.d("d",  "<font color = #ffff00 face=\"sans-serif-light\">Date:" + jour + "</font>");
-        if (!s1.equals("") && s2.equals("")) {
-            if (!t1.equals("") && t2.equals("")) {
+        if (!s1.isEmpty() && s2.isEmpty()) {
+            if (!t1.isEmpty() && t2.isEmpty()) {
                 addTextFromFile(m1 + "_" + s1 + "_" + t1 + "_" + lg + ".txt");
             }
-            if (!t1.equals("") && !t2.equals("")) {
+            if (!t1.isEmpty() && !t2.isEmpty()) {
                 addTextFromFile(m1 + "_" + s1 + "_" + t1 + "_" + lg + ".txt");
                 addText("<font color=#ffff00>" + ht12 + "</font>");
                 addTextFromFile(m1 + "_" + s1 + "_" + t2 + "_" + lg + ".txt");
             }
         }
-        if (!s1.equals("") && !s2.equals("")) {
-            if (!t1.equals("") && t2.equals("")) {
+        if (!s1.isEmpty() && !s2.isEmpty()) {
+            if (!t1.isEmpty() && t2.isEmpty()) {
                 addTextFromFile(m1 + "_" + s1 + "_" + t1 + "_" + lg + ".txt");
                 addText("<font color=#ffff00>" +  hs12 + "</font>" );
                 addTextFromFile(m1 + "_" + s2 + "_" + t1 + "_" + lg + ".txt");
             }
-            if (!t1.equals("") && !t2.equals("")) {
+            if (!t1.isEmpty() && !t2.isEmpty()) {
                 if (hs12.compareTo(ht12) < 0) {
                     addTextFromFile(m1 + "_" + s1 + "_" + t1 + "_" + lg + ".txt");
                     addText("<font color=#ffff00>" +  hs12 + "</font>" );
@@ -1861,11 +1863,11 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
     }
 
     public static Date getSunRise() {
-        return sunRise;
+        return Date.from(sunRise.toInstant());
     }
 
     public static Date getSunSet() {
-        return sunSet;
+        return Date.from(sunSet.toInstant());
     }
 
     public void datePicker(View view) {
@@ -1891,7 +1893,7 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
             e1.setText(str1);
             Log.d("str1notif", str1Notif);
 
-            sw1.setChecked(!str1Notif.equals("0") && !str1Notif.equals(""));
+            sw1.setChecked(!str1Notif.equals("0") && !str1Notif.isEmpty());
             sw1.setEnabled(today.getTime().before(selday.getTime()));
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -1903,7 +1905,7 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
                 SharedPreferences.Editor sedt = sp1.edit();
                 sedt.putString(dateString, e1.getText().toString());
                 sedt.apply();
-                if (!e1.getText().toString().equals("")) {
+                if (!e1.getText().toString().isEmpty()) {
                     imageNote.setAlpha(1.0f);
                     imageNote.setColorFilter(Color.YELLOW);
                 } else {
@@ -1913,12 +1915,12 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
 
                 SharedPreferences spNotif1 = getSharedPreferences("myNotif", MODE_PRIVATE);
                 SharedPreferences.Editor sedtNotif = spNotif1.edit();
-                if (sw1.isChecked() && sw1.isEnabled() && !e1.getText().toString().equals("")) {
+                if (sw1.isChecked() && sw1.isEnabled() && !e1.getText().toString().isEmpty()) {
                     uuid = scheduleNotification(e1.getText().toString());
                     Log.d("uuid", uuid.toString());
                     sedtNotif.putString(dateString, uuid.toString());
                 } else {
-                    if (!str1Notif.equals("0") && !str1Notif.equals("")) {
+                    if (!str1Notif.equals("0") && !str1Notif.isEmpty()) {
                         Log.d("Cancel", str1Notif);
                         WorkManager.getInstance(getApplicationContext()).cancelWorkById(UUID.fromString(str1Notif));
                     }
@@ -1926,7 +1928,7 @@ public class Lunoid extends FragmentActivity implements DatePickerDialog.OnDateS
                 }
                 sedtNotif.apply();
                 Toast InfosToast;
-                if (e1.getText().toString().equals("")) {
+                if (e1.getText().toString().isEmpty()) {
                     InfosToast = Toast.makeText(getApplicationContext(), R.string.notesupprimee, Toast.LENGTH_SHORT);
                 } else {
                     InfosToast = Toast.makeText(getApplicationContext(), R.string.notesauvegardee, Toast.LENGTH_SHORT);

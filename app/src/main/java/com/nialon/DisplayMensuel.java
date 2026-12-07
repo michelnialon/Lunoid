@@ -56,7 +56,7 @@ public class DisplayMensuel extends Activity {
             wparams1.gravity = Gravity.CENTER;
 
             Intent intent = getIntent();
-            int year = intent.getIntExtra("year", 2025);
+            int year = intent.getIntExtra("year", 2026);
             int month = intent.getIntExtra("month", 1);
             Calendar cal = new GregorianCalendar(year, month, 1);
 

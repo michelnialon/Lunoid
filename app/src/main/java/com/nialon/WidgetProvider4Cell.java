@@ -22,6 +22,7 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.text.SimpleDateFormat;
+import java.time.ZonedDateTime;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -59,8 +60,8 @@ public class WidgetProvider4Cell extends AppWidgetProvider {
     String xmlexpr;
     XPath xpath = XPathFactory.newInstance().newXPath();
     SimpleDateFormat fmt = new SimpleDateFormat("HH:mm", Locale.getDefault());
-    Date mtS;
-    Date mtR;
+    ZonedDateTime mtS;
+    ZonedDateTime mtR;
 
     @Override
     public void onEnabled(Context context) {
@@ -137,13 +138,13 @@ public class WidgetProvider4Cell extends AppWidgetProvider {
                 remoteViews.setTextViewText(R.id.textPct, ecl.concat(" %"));
                 // heures lever coucher
                 if (mtR != null) {
-                    remoteViews.setTextViewText(R.id.lever, fmt.format(mtR));
+                    remoteViews.setTextViewText(R.id.lever, fmt.format(Date.from(mtR.toInstant())));
 
                 } else {
                     remoteViews.setTextViewText(R.id.lever, "--:--");
                 }
                 if (mtS != null) {
-                    remoteViews.setTextViewText(R.id.coucher, fmt.format(mtS));
+                    remoteViews.setTextViewText(R.id.coucher, fmt.format(Date.from(mtS.toInstant())));
                 } else {
                     remoteViews.setTextViewText(R.id.coucher, "--:--");
                 }

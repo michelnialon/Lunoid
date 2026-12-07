@@ -6,7 +6,6 @@ import android.util.Log;
 import android.view.ViewGroup;
 import android.webkit.WebView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 
 import java.util.Locale;
 

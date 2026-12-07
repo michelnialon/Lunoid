@@ -67,13 +67,13 @@ public class About extends Activity {
 	    try {
 			packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
 			versionName = "v " + packageInfo.versionName;
-			MoonPosition.Parameters moonParam = MoonPosition.compute()
+			MoonPosition moon = MoonPosition.compute()
 					.timezone("Europe/Paris")         // local time
-					.on(calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH) - 1, calendar.get(Calendar.DAY_OF_MONTH), calendar.get(Calendar.HOUR), calendar.get(Calendar.MINUTE), calendar.get(Calendar.SECOND));
-			MoonPosition moon = moonParam.execute();
-			textDist.setText("Distance Lune : " + String.format("%02.0f", moon.getDistance()) + " km \nLever Soleil : " + fmt.format(Lunoid.getSunRise()) + "\nCoucher Soleil : " + fmt.format(Lunoid.getSunSet()));
-
-		} catch (NameNotFoundException e) {
+					.on(calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH) + 1, calendar.get(Calendar.DAY_OF_MONTH), calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), calendar.get(Calendar.SECOND))
+					.at(47.24,6.02)
+					.execute();
+			textDist.setText("Distance Lune : " + String.format("%02.0f", moon.getDistance()) + " km\nLever Soleil : " + fmt.format(Lunoid.getSunRise()) + "\nCoucher Soleil : " + fmt.format(Lunoid.getSunSet()));
+        } catch (NameNotFoundException e) {
             e.printStackTrace();
         }
         TextView tv = findViewById(R.id.textVer);
